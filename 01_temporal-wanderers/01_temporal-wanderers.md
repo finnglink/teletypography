@@ -45,7 +45,7 @@ L 1 4: $S 4
 DEL RND * 6 FB 6: $S 5
 CROW.PULSE I 99 V 5 1; TR.P I
 ```
-To install this script onto your Teletype, download the [tt##.txt](./tt##.txt) file, change `##`to a free scene number of your choice, put it on a flash drive and load
+To install this script onto your Teletype, download the [tt##.txt]() file, change `##`to a free scene number of your choice, put it on a flash drive and load
 it onto your Teletype. More on that [here](https://monome.org/docs/teletype/manual/#usb-backup).
 
 ## Code walkthrough
