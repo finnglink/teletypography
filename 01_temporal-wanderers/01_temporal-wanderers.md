@@ -10,6 +10,11 @@
 - [Outro](#outro)
 
 ## The idea
+
+<img src="temporal-wanderers-thumbnail.jpg" width="400">
+
+[Watch and listen on Instagram](https://www.instagram.com/reel/DhEF-dsIsGd/?cnvx=MW1qMnYxMnMwZTV0Nw==)
+
 I had this idea for a while, to create some individually randomly offset triggers. I wasn't quite sure how it would behave, because I never really questioned 
 how the 'DEL x:...' OPs work. If you look at the [manual](https://monome.org/docs/teletype/manual/#delay) tho, it's explained there: 
 > Delay the command following the colon by `x` ms by placing it into a buffer.
@@ -20,8 +25,8 @@ offsets get chaotic pretty fast.
 
 ## Patch setup
 For this patch I'm using my [Crawler](https://modulargrid.net/e/other-unknown-glnnk-crawler) to control two parameters in the script. 
-The code works plug-and-play with any other 16n based faderbank (16n, F8R, Sweet Sixteen, probably Faderpunk as well). Alternatively, replace `L 1 6: FB.S I 0 100`
-with `IN.SCALE 0 100` and `PARAM.SCALE 0 100`, and then replace `FB 5` and `FB 6` with `IN` and `PRM`, and use the PARAM knob and the CV input instead. 
+The code works plug-and-play with any other 16n based faderbank (16n, F8R, Sweet Sixteen, probably Faderpunk as well). Alternatively, edit the `INIT` script and replace `L 1 6: FB.S I 0 100`
+with `IN.SCALE 0 100` and `PARAM.SCALE 0 100` (two lines), and then edit `M` to replace `FB 5` and `FB 6` with `IN` and `PRM`, then you can use the PARAM knob and the CV input instead. 
 This script generates four trigger outputs, both on crow and on the Teletype outputs, so just plug in whatever you have and connect it to synth voice triggers,
 drums or modulation envelopes. 
 
@@ -49,7 +54,7 @@ First, the INIT script:\
 `M 500` sets the tempo to one `M` tick every 500ms, aka. 2 ticks per second or 120BPM.
 
 Now, the METRONOME script:\
-`PROB FB 5: $S 3` uses the 0-100 scaled fader value to set a trigger probability. `$S 3` jumps to line three in this same script.\
+`PROB FB 5: $S 3` uses the 0-100 scaled fader value to set an event probability. `$S 3` calls line three in this same script.\
 `BRK` breaks the script here, everything after gets called from other lines. Without this `BRK`, all lines would always execute.\
 `L 1 4: $S 4` is once again a loop, where `I` goes from 1 through 4, and executes this script's line 4, passing `I` on.\
 `DEL RND * 6 FB 6: $S 5` creates a random delay between 0 and 600ms (Fader 6 (0-100)*6). Then line 5 is executed, still passing `I` on.\
@@ -62,7 +67,7 @@ Here are some ideas on how to modify this patch:
 - Experiment with the relation between `M` and the maximum `DEL RND` value. What happens when the maximum delay is way longer than the timing of the M pulses?
 - Instead of synth / drum triggers, patch triggers 2-4 into envelopes (or use `CROW.AR I RISE_MS FALL_MS V MAX_VOLTAGE`) and use them to modulate the voice triggered by output 1.
 - Change `CROW.PULSE I 99 V 5 1; TR.P I` to `CROW.PULSE 1 99 V 5 1; TR.P 1`. Now you have randomized bursts on trigger output 1.
-- Move everything inside `M` into SCRIPT 1, set `PROB 100:...` to bypass the trigger probability and patch any trigger (from a sequencer for example) into the first trigger input.
+- Move everything inside `M` into SCRIPT 1, change `PROB FB5:` to `PROB 100:` to bypass the event probability and patch any trigger (from a sequencer for example) into the first trigger input.
 
 And a little challenge:
 How can you modify this script so the triggers still drift, but stay quantized to a faster clock division, to create rhythmical bursts?
