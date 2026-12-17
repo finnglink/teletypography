@@ -62,6 +62,7 @@ Here are some ideas on how to modify this patch:
 - Experiment with the relation between `M` and the maximum `DEL RND` value. What happens when the maximum delay is way longer than the timing of the M pulses?
 - Instead of synth / drum triggers, patch triggers 2-4 into envelopes (or use `CROW.AR I RISE_MS FALL_MS V MAX_VOLTAGE`) and use them to modulate the voice triggered by output 1.
 - Change `CROW.PULSE I 99 V 5 1; TR.P I` to `CROW.PULSE 1 99 V 5 1; TR.P 1`. Now you have randomized bursts on trigger output 1.
+- Move everything inside `M` into SCRIPT 1, set `PROB 100:...` to bypass the trigger probability and patch any trigger (from a sequencer for example) into the first trigger input.
 
 And a little challenge:
 How can you modify this script so the triggers still drift, but stay quantized to a faster clock division, to create rhythmical bursts?
