@@ -58,7 +58,7 @@ Now, the METRONOME script:
 ## Experiments
 Here are some ideas on how to modify this patch:
 - As described in the [Patch setup](#patch-setup), replace one (or both, using crow) of the fader reads with a CV input, and use external modulation.
-- Change `L 1 4:` in M to `L 2 4:`, and `BRK` to `TR.P 1; BRK`. Now the first trigger out is not delayed, anchoring the groove.
+- Change `L 1 4:` in M to `L 2 4:`, and `PROB FB 5: $S 3` to `PROB FB 5: $S 3; TR.P 1`. Now the first trigger out is not delayed, anchoring the groove.
 - Experiment with the relation between `M` and the maximum `DEL RND` value. What happens when the maximum delay is way longer than the timing of the M pulses?
 - Instead of synth / drum triggers, patch triggers 2-4 into envelopes (or use `CROW.AR I RISE_MS FALL_MS V MAX_VOLTAGE`) and use them to modulate the voice triggered by output 1.
 - Change `CROW.PULSE I 99 V 5 1; TR.P I` to `CROW.PULSE 1 99 V 5 1; TR.P 1`. Now you have randomized bursts on trigger output 1.
