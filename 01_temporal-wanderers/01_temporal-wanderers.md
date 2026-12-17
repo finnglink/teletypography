@@ -44,15 +44,15 @@ To install this script onto your Teletype, download the [tt##.txt]() file, chang
 it onto your Teletype. More on that [here](https://monome.org/docs/teletype/manual/#usb-backup).
 
 ## Code walkthrough
-First, the INIT script:
-`L 1 6: FB.S I 0 100` creates a loop where `I` goes from 1 to 6, and sets the fader scaling for the 6 [Crawler](https://modulargrid.net/e/other-unknown-glnnk-crawler) faders from 0 to 100. 
-`M 500` sets the tempo to one `M` tick every 500ms, aka. 2 ticks per second or 120BPM. 
+First, the INIT script:\
+`L 1 6: FB.S I 0 100` creates a loop where `I` goes from 1 to 6, and sets the fader scaling for the 6 [Crawler](https://modulargrid.net/e/other-unknown-glnnk-crawler) faders from 0 to 100.\
+`M 500` sets the tempo to one `M` tick every 500ms, aka. 2 ticks per second or 120BPM.
 
-Now, the METRONOME script:
-`PROB FB 5: $S 3` uses the 0-100 scaled fader value to set a trigger probability. `$S 3` jumps to line three in this same script.
-`BRK` breaks the script here, everything after gets called from other lines. Without this `BRK`, all lines would always execute.
-`L 1 4: $S 4` is once again a loop, where `I` goes from 1 through 4, and executes this script's line 4, passing `I` on.
-`DEL RND * 6 FB 6: $S 5` creates a random delay between 0 and 600ms (Fader 6 (0-100)*6). Then line 5 is executed, still passing `I` on.
+Now, the METRONOME script:\
+`PROB FB 5: $S 3` uses the 0-100 scaled fader value to set a trigger probability. `$S 3` jumps to line three in this same script.\
+`BRK` breaks the script here, everything after gets called from other lines. Without this `BRK`, all lines would always execute.\
+`L 1 4: $S 4` is once again a loop, where `I` goes from 1 through 4, and executes this script's line 4, passing `I` on.\
+`DEL RND * 6 FB 6: $S 5` creates a random delay between 0 and 600ms (Fader 6 (0-100)*6). Then line 5 is executed, still passing `I` on.\
 `CROW.PULSE I 99 V 5 1; TR.P I` now creates a trigger on output `I` on both crow and Teletype, each output individually delayed by the line before.
 
 ## Experiments
