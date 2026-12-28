@@ -33,7 +33,7 @@ TR.P 4; $ 2; $ 3
 M FB 6
 
 #I
-L 1 4: TR.T I 50
+L 1 4: TR.TIME I 50
 M 250
 FB.S 3 0 1; FB.S 5 0 1
 FB.S 4 0 100
