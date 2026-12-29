@@ -13,7 +13,7 @@
 
 <img src="binary-triggers-thumbnail.jpg" width="400">
 
-[Watch and listen on Instagram](https://www.instagram.com/glnnk.art)
+[Watch and listen on Instagram](https://www.instagram.com/p/DhiuDxUItOs/)
 
 I was recently jamming with [B00GA](https://www.audiothing.net/instruments/b00ga/) on my iPad, a little virtual test-equipment setup by Hainbach and Audio Thing.
 I really liked the ability to take an existing trigger sequence, and just "flip it" (aka. turning all active steps off and vice versa). I also had this 
