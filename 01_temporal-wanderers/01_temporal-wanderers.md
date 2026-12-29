@@ -25,7 +25,7 @@ offsets get chaotic pretty fast.
 
 ## Patch setup
 For this patch I'm using my [Crawler](https://modulargrid.net/e/other-unknown-glnnk-crawler) to control two parameters in the script. 
-The code works plug-and-play with any other 16n based faderbank (16n, F8R, Sweet Sixteen, probably Faderpunk as well). Alternatively, edit the `INIT` script and replace `L 1 6: FB.S I 0 100`
+The code works plug-and-play with any other 16n-based faderbank (16n, F8R, Sweet Sixteen, probably Faderpunk as well). Alternatively, edit the `INIT` script and replace `L 1 6: FB.S I 0 100`
 with `IN.SCALE 0 100` and `PARAM.SCALE 0 100` (two lines), and then edit `M` to replace `FB 5` and `FB 6` with `IN` and `PRM`, then you can use the PARAM knob and the CV input instead. 
 This script generates four trigger outputs, both on crow and on the Teletype outputs, so just plug in whatever you have and connect it to synth voice triggers,
 drums or modulation envelopes. 
@@ -45,7 +45,7 @@ L 1 4: $S 4
 DEL RND * 6 FB 6: $S 5
 CROW.PULSE I 99 V 5 1; TR.P I
 ```
-To install this script onto your Teletype, download the [tt##.txt]() file, change `##`to a free scene number of your choice, put it on a flash drive and load
+To install this script onto your Teletype, download the [tt##.txt](tt%23%23.txt) file, change `##` to a free scene number of your choice, put it on a flash drive and load
 it onto your Teletype. More on that [here](https://monome.org/docs/teletype/manual/#usb-backup).
 
 ## Code walkthrough
