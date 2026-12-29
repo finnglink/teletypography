@@ -12,6 +12,7 @@ For most of these patches you can also find a video with pretty much the same (p
 | Name  | What it does | Tags |
 | ------------- | ------------- | ------------- |
 | [temporal wanderers](/01_temporal-wanderers/01_temporal-wanderers.md)  | creating a stream of randomly drifting triggers from a solid clock  | trigger, random, 16n*, crow* |
+| [binary triggers](/02_binary-triggers/02_binary-triggers.md) | a bunch of ones and zeroes turning into a groove | trigger, random, sequencer, 16n* |
 | Coming soon  | ... | ... |
 
 _*optional_
